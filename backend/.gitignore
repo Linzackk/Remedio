@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage-report/
+*.cobertura.xml
+
+## Node / React
+node_modules/
+dist/
+.env
+.env.local
+
+## SQL
+*.bak
+
+## OS
+.DS_Store
+Thumbs.db
