@@ -100,7 +100,7 @@ public class MedicamentoServiceTests
             "Amoxicilina", "Antibiótico", "500mg", "FabLab",
             "LOTE-A1", DateTime.UtcNow.AddYears(2), 1, 12.50m, 200, 20);
 
-        var medicamentoCriado = new MedicamentoBuilder().ComId(10).ComNome("Amoxicilina").Build();
+        var medicamentoCriado = new MedicamentoBuilder().ComIdFixo(10).ComNome("Amoxicilina").Build();
         medicamentoCriado.Categoria = new Categoria { IdCategoria = 1, Nome = "Antibiótico" };
         medicamentoCriado.Estoque = new EstoqueBuilder().ComMedicamento(10).ComQuantidade(200).Build();
 
@@ -145,7 +145,7 @@ public class MedicamentoServiceTests
     public async Task Update_CamposValidos_AtualizaEAuditora()
     {
         // Arrange
-        var medicamento = new MedicamentoBuilder().ComId(1).ComNome("Nome Antigo").Build();
+        var medicamento = new MedicamentoBuilder().ComIdFixo(1).ComNome("Nome Antigo").Build();
         var atualizado = CriarMedicamentoCompleto(1, "Nome Novo");
 
         _medRepoMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(medicamento);
@@ -185,7 +185,7 @@ public class MedicamentoServiceTests
     public async Task Delete_Existente_DesativaEAuditora()
     {
         // Arrange
-        var medicamento = new MedicamentoBuilder().ComId(1).Build();
+        var medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
         _medRepoMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(medicamento);
         _medRepoMock.Setup(r => r.UpdateAsync(It.IsAny<Medicamento>())).Returns(Task.CompletedTask);
         _medRepoMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(1);
@@ -207,8 +207,8 @@ public class MedicamentoServiceTests
         // Arrange
         var medicamentos = new List<Medicamento>
         {
-            new MedicamentoBuilder().ComId(1).ComNome("Quase Vencido").VenceEm(DateTime.UtcNow.AddDays(10)).Build(),
-            new MedicamentoBuilder().ComId(2).ComNome("Já Vencido").Vencido().Build()
+            new MedicamentoBuilder().ComIdFixo(1).ComNome("Quase Vencido").VenceEm(DateTime.UtcNow.AddDays(10)).Build(),
+            new MedicamentoBuilder().ComIdFixo(2).ComNome("Já Vencido").Vencido().Build()
         };
         _medRepoMock.Setup(r => r.GetVencidosOuProximosAsync(30)).ReturnsAsync(medicamentos);
 
@@ -225,7 +225,7 @@ public class MedicamentoServiceTests
 
     private static Medicamento CriarMedicamentoCompleto(int id, string nome)
     {
-        var med = new MedicamentoBuilder().ComId(id).ComNome(nome).Build();
+        var med = new MedicamentoBuilder().ComIdFixo(id).ComNome(nome).Build();
         med.Categoria = new Categoria { IdCategoria = 1, Nome = "Analgésico" };
         med.Estoque = new EstoqueBuilder().ComMedicamento(id).ComQuantidade(100).Build();
         return med;

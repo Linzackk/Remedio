@@ -104,7 +104,10 @@ public class PedidoService : IPedidoService
         await _auditoria.RegistrarAsync(idUsuario, "Pedido", pedido.IdPedido,
             "Criado", null, $"Pedido #{pedido.IdPedido} - R${valorTotal:F2}", "system");
 
-        return await GetByIdAsync(pedido.IdPedido, idUsuario, "FARMACIA");
+        // Busca sem validação de acesso — o próprio usuário acabou de criar o pedido
+        var pedidoCriado = await _pedidoRepo.GetByIdComItensAsync(pedido.IdPedido)
+            ?? throw new KeyNotFoundException("Pedido não encontrado após criação.");
+        return MapToDto(pedidoCriado);
     }
 
     public async Task<PedidoResponseDto> GetByIdAsync(int id, int idUsuario, string perfil)
@@ -112,8 +115,8 @@ public class PedidoService : IPedidoService
         var pedido = await _pedidoRepo.GetByIdComItensAsync(id)
             ?? throw new KeyNotFoundException("Pedido não encontrado.");
 
-        // Farmácias só visualizam os próprios pedidos
-        if (perfil == "FARMACIA" && pedido.IdFarmacia != idUsuario)
+        // Farmácias só visualizam pedidos que elas mesmas criaram (pelo IdUsuario do token)
+        if (perfil == "FARMACIA" && pedido.IdUsuario != idUsuario)
             throw new UnauthorizedAccessException("Acesso negado a este pedido.");
 
         return MapToDto(pedido);

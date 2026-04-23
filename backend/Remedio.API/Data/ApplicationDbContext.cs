@@ -219,19 +219,8 @@ public class ApplicationDbContext : DbContext
         });
 
         // ── SEED DATA ────────────────────────────────────────────────────
-        modelBuilder.Entity<Perfil>().HasData(
-            new Perfil { IdPerfil = 1, Nome = "ADMIN" },
-            new Perfil { IdPerfil = 2, Nome = "GESTOR" },
-            new Perfil { IdPerfil = 3, Nome = "OPERADOR" },
-            new Perfil { IdPerfil = 4, Nome = "FARMACIA" }
-        );
-
-        modelBuilder.Entity<Categoria>().HasData(
-            new Categoria { IdCategoria = 1, Nome = "Analgésico" },
-            new Categoria { IdCategoria = 2, Nome = "Antibiótico" },
-            new Categoria { IdCategoria = 3, Nome = "Anti-inflamatório" },
-            new Categoria { IdCategoria = 4, Nome = "Antihipertensivo" },
-            new Categoria { IdCategoria = 5, Nome = "Vitaminas e Suplementos" }
-        );
+        // Seed movido para Program.cs (SeedDadosIniciaisAsync) para funcionar
+        // corretamente tanto com SQL Server (EnsureCreated) quanto InMemory (testes).
+        // HasData aqui só seria aplicado via dotnet ef migrations, não via EnsureCreated.
     }
 }

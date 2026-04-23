@@ -38,7 +38,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoque = new EstoqueBuilder().ComMedicamento(1).ComQuantidade(50).Build();
-        estoque.Medicamento = new MedicamentoBuilder().ComId(1).Build();
+        estoque.Medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
 
         _estoqueRepoMock.Setup(r => r.GetByMedicamentoIdAsync(1)).ReturnsAsync(estoque);
 
@@ -71,7 +71,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoque = new EstoqueBuilder().ComMedicamento(1).ComQuantidade(50).Build();
-        estoque.Medicamento = new MedicamentoBuilder().ComId(1).Build();
+        estoque.Medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
 
         _estoqueRepoMock.Setup(r => r.GetByMedicamentoIdAsync(1)).ReturnsAsync(estoque);
         _estoqueRepoMock.Setup(r => r.AtualizarQuantidadeAsync(1, 30)).Returns(Task.CompletedTask);
@@ -96,7 +96,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoque = new EstoqueBuilder().ComMedicamento(1).ComQuantidade(50).Build();
-        estoque.Medicamento = new MedicamentoBuilder().ComId(1).Build();
+        estoque.Medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
 
         _estoqueRepoMock.Setup(r => r.GetByMedicamentoIdAsync(1)).ReturnsAsync(estoque);
         _estoqueRepoMock.Setup(r => r.AtualizarQuantidadeAsync(1, -10)).Returns(Task.CompletedTask);
@@ -136,7 +136,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoque = new EstoqueBuilder().AbaixoDoMinimo().Build();
-        estoque.Medicamento = new MedicamentoBuilder().ComId(1).Build();
+        estoque.Medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
 
         _estoqueRepoMock.Setup(r => r.GetAbaixoDoMinimoAsync()).ReturnsAsync(new List<Estoque> { estoque });
 
@@ -155,7 +155,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoqueAbaixo = new EstoqueBuilder().AbaixoDoMinimo().Build();
-        estoqueAbaixo.Medicamento = new MedicamentoBuilder().ComId(1).ComNome("Paracetamol").Build();
+        estoqueAbaixo.Medicamento = new MedicamentoBuilder().ComIdFixo(1).ComNome("Paracetamol").Build();
 
         _estoqueRepoMock.Setup(r => r.GetAbaixoDoMinimoAsync()).ReturnsAsync(new List<Estoque> { estoqueAbaixo });
         _alertaRepoMock.Setup(r => r.GetByMedicamentoAsync(1)).ReturnsAsync(new List<Alerta>());
@@ -175,7 +175,7 @@ public class EstoqueServiceTests
     {
         // Arrange
         var estoqueAbaixo = new EstoqueBuilder().AbaixoDoMinimo().Build();
-        estoqueAbaixo.Medicamento = new MedicamentoBuilder().ComId(1).Build();
+        estoqueAbaixo.Medicamento = new MedicamentoBuilder().ComIdFixo(1).Build();
 
         var alertaExistente = new Alerta
         {

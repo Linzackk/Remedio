@@ -46,7 +46,7 @@ public class PedidoServiceTests
     public async Task Create_PedidoValido_CriaPedidoDebitaEstoque()
     {
         // Arrange
-        var farmacia = new FarmaciaBuilder().ComId(1).Build();
+        var farmacia = new FarmaciaBuilder().ComIdFixo(1).Build();
         var medicamento = CriarMedicamentoComEstoque(1, 100);
         var pedidoCriado = CriarPedidoCompleto(1, farmacia);
 
@@ -356,7 +356,7 @@ public class PedidoServiceTests
 
     private static Medicamento CriarMedicamentoComEstoque(int id, int quantidade)
     {
-        var med = new MedicamentoBuilder().ComId(id).Build();
+        var med = new MedicamentoBuilder().ComIdFixo(id).Build();
         med.Estoque = new EstoqueBuilder().ComMedicamento(id).ComQuantidade(quantidade).Build();
         return med;
     }

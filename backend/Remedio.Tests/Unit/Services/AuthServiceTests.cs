@@ -162,7 +162,7 @@ public class AuthServiceTests
     public async Task DesativarUsuario_Existente_DesativaEAuditora()
     {
         // Arrange
-        var usuario = new UsuarioBuilder().ComId(5).Build();
+        var usuario = new UsuarioBuilder().ComIdFixo(5).Build();
         _usuarioRepoMock.Setup(r => r.GetByIdAsync(5)).ReturnsAsync(usuario);
         _usuarioRepoMock.Setup(r => r.UpdateAsync(It.IsAny<Usuario>())).Returns(Task.CompletedTask);
         _usuarioRepoMock.Setup(r => r.SaveChangesAsync()).ReturnsAsync(1);

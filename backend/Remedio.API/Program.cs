@@ -1,4 +1,5 @@
 using System.Text;
+using BCrypt.Net;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -113,14 +114,26 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// ── HEALTH CHECK ──────────────────────────────────────────────────────────────
+// SqlServer health check removido — não é necessário para o funcionamento da API
+builder.Services.AddHealthChecks();
+
 // ── BUILD ─────────────────────────────────────────────────────────────────────
 var app = builder.Build();
 
-// ── MIGRATE & SEED ────────────────────────────────────────────────────────────
+// ── CRIAR TABELAS E SEED ──────────────────────────────────────────────────────
+// EnsureCreated cria todas as tabelas a partir do DbContext na primeira execução.
+// O HasData do OnModelCreating só é aplicado pelo EF Migrations, NÃO pelo EnsureCreated
+// quando usando SQL Server. Por isso fazemos o seed imperativo logo abaixo.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    await db.Database.MigrateAsync();
+
+    // EnsureCreated cria as tabelas SOMENTE se o banco estiver completamente vazio.
+    // Se o banco já existe mas está vazio (sem tabelas), isso funciona corretamente.
+    // Se as tabelas já existem, não faz nada — idempotente.
+    await db.Database.EnsureCreatedAsync();
+    await DemoSeeder.SeedAsync(db);
 }
 
 // ── PIPELINE ──────────────────────────────────────────────────────────────────
@@ -142,6 +155,7 @@ app.UseSerilogRequestLogging();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await app.RunAsync();
 
