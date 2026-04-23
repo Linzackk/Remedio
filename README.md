@@ -77,6 +77,14 @@ No arquivo `appsettings.json` (ou `appsettings.Development.json`), configure a c
 }
 ```
 
+Se estiver usando SQL Express usar
+```json
+{  
+  "ConnectionStrings": {
+        "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=REMEDIO;Trusted_Connection=True;TrustServerCertificate=True;"
+    }
+}
+```
 ### 4. Execute as migrations (se houver)
 
 ```bash
