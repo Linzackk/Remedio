@@ -67,31 +67,17 @@ dotnet restore
 
 ### 3. Configure a string de conexão
 
-No arquivo `appsettings.json` (ou `appsettings.Development.json`), configure a conexão com o SQL Server:
+No arquivo `appsettings.json` (ou `appsettings.Development.json`), configure a conexão com o SQL Server Express:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Database=ProjetoRemedio;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=REMEDIO;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
 
-Se estiver usando SQL Express usar
-```json
-{  
-  "ConnectionStrings": {
-        "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=REMEDIO;Trusted_Connection=True;TrustServerCertificate=True;"
-    }
-}
-```
-### 4. Execute as migrations (se houver)
-
-```bash
-dotnet ef database update
-```
-
-### 5. Inicie o servidor
+### 4. Inicie o servidor
 
 ```bash
 dotnet run
@@ -101,30 +87,35 @@ A API estará disponível conforme configurado no projeto (ex: `https://localhos
 
 ---
 
-## 🗄️ Banco de Dados — SQL Server
+## 🗄️ Banco de Dados — SQL Server Express
 
-### 1. Instale o SQL Server
+### 1. Instale o SQL Server Express
 
-Baixe e instale o SQL Server pela [página oficial da Microsoft](https://www.microsoft.com/pt-br/sql-server/sql-server-downloads).
+Baixe e instale o SQL Server Express pela [página oficial da Microsoft](https://www.microsoft.com/pt-br/sql-server/sql-server-downloads).
 
 ### 2. Certifique-se de que o serviço está rodando
 
-No Windows, verifique se o serviço **SQL Server** está ativo no **Gerenciador de Serviços** ou via terminal:
+No Windows, verifique se o serviço **SQL Server (SQLEXPRESS)** está ativo no **Gerenciador de Serviços** ou via terminal:
 
 ```bash
 # PowerShell (Windows)
-Get-Service -Name MSSQLSERVER
+Get-Service -Name MSSQL$SQLEXPRESS
 ```
 
-### 3. Crie o banco de dados
+### 3. Banco de dados criado automaticamente
 
-Conecte-se ao SQL Server com o SSMS ou via terminal e crie o banco:
+O projeto utiliza `EnsureCreatedAsync()`, então **não é necessário rodar migrations**. O banco de dados `REMEDIO` será criado automaticamente na primeira execução do backend.
 
-```sql
-CREATE DATABASE ProjetoRemedio;
-```
+---
 
-> Se o projeto utiliza migrations do Entity Framework, o banco pode ser criado automaticamente com `dotnet ef database update`.
+## 👤 Conta de Teste
+
+Utilize as credenciais abaixo para acessar o sistema após a instalação:
+
+| Campo | Valor |
+|-------|-------|
+| **E-mail** | `admin@remedio.com` |
+| **Senha** | `Admin@123` |
 
 ---
 
@@ -139,7 +130,6 @@ npm run dev
 # Backend
 cd backend
 dotnet restore
-dotnet ef database update
 dotnet run
 ```
 
@@ -149,4 +139,4 @@ dotnet run
 
 - **Node não reconhecido:** Certifique-se de que o Node.js foi instalado corretamente e está no PATH.
 - **dotnet não encontrado:** Instale o .NET SDK e reinicie o terminal.
-- **Erro de conexão com o banco:** Verifique se o SQL Server está rodando e se a string de conexão está correta.
+- **Erro de conexão com o banco:** Verifique se o SQL Server Express está rodando e se a string de conexão está correta (`Server=localhost\\SQLEXPRESS`).
